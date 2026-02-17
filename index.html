@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klöpper Fotodesign – Premium Businessfotografie Hannover</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+<style>
+:root{
+  --primary:#116600;
+  --primary-600:#1a7711;
+  --primary-700:#24881a;
+  --accent:var(--primary);
+  --bg:#f5fbf5;
+  --surface:#e0f0e0;
+  --muted:#c0c0c0;
+  --text:#111111;
+  --text-muted:#555555;
+  --border:#e0e0e0;
+  --radius:12px;
+  --shadow:0 4px 12px rgba(0,0,0,0.08);
+  --transition:all 0.25s ease;
+  --font:'Inter',sans-serif;
+}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+html{
+  scroll-behavior:smooth;
+}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:0 1rem;
+}
+a{
+  color:var(--text);
+  text-decoration:none;
+  transition:var(--transition);
+}
+button{
+  font-family:inherit;
+  cursor:pointer;
+  border:none;
+  outline:none;
+  transition:var(--transition);
+}
+img{
+  max-width:100%;
+  display:block;
+}
+ul{
+  list-style:none;
+}
+h1{
+  font-size:2.5rem;
+  font-weight:700;
+  color:var(--primary);
+  margin-bottom:0.5rem;
+}
+h2{
+  font-size:1.75rem;
+  font-weight:600;
+  color:var(--primary);
+  margin-bottom:0.75rem;
+}
+p{
+  font-size:1rem;
+  color:var(--text-muted);
+  margin-bottom:1rem;
+}
+header{
+  position:sticky;
+  top:0;
+  background:transparent;
+  backdrop-filter:blur(4px);
+  border-bottom:1px solid var(--border);
+  padding:1rem 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+header .logo{
+  font-size:1.5rem;
+  font-weight:700;
+  color:var(--primary);
+}
+header nav a{
+  font-weight:500;
+  color:var(--text);
+  padding:0.5rem;
+  border-radius:var(--radius);
+}
+header nav a:hover{
+  background:rgba(0,0,0,0.04);
+  color:var(--primary-600);
+}
+header .cta-btn{
+  background:var(--primary);
+  color:#fff;
+  padding:0.75rem 1.5rem;
+  border-radius:var(--radius);
+  font-weight:600;
+}
+header .cta-btn:hover{
+  background:var(--primary-600);
+}
+.hero{
+  padding:4rem 1rem;
+  text-align:center;
+}
+.hero .text{
+  max-width:500px;
+  margin:auto;
+}
+.hero h1{
+  font-size:2.8rem;
+  line-height:1.2;
+}
+.hero p{
+  font-size:1.125rem;
+  max-width:400px;
+  margin:1rem auto;
+}
+.hero .buttons{
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+  margin-top:1.5rem;
+}
+.hero .buttons .primary{
+  background:var(--primary);
+  color:#fff;
+  padding:0.75rem 1.5rem;
+  border-radius:var(--radius);
+  font-weight:600;
+}
+.hero .buttons .secondary{
+  border:2px solid var(--primary);
+  color:var(--primary);
+  padding:0.75rem 1.5rem;
+  border-radius:var(--radius);
+  font-weight:600;
+}
+.hero .buttons .secondary:hover{
+  background:var(--primary-600);
+}
+@media(min-width:768px){
+  .hero{
+    flex-direction:row;
+    text-align:left;
+    align-items:center;
+  }
+  .hero .text{
+    max-width:600px;
+  }
+  .hero .image{
+    flex:1;
+    display:flex;
+    justify-content:center;
+  }
+  .hero .image img{
+    width:100%;
+    max-width:500px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+}
+.trust{
+  text-align:center;
+  padding:3rem 1rem;
+}
+.trust .badge{
+  display:inline-block;
+  background:var(--surface);
+  color:var(--primary);
+  padding:0.5rem 1rem;
+  border-radius:var(--radius);
+  margin:0.5rem;
+  font-weight:600;
+}
+.advantages{
+  padding:3rem 1rem;
+  text-align:center;
+}
+.advantages .card{
+  background:var(--surface);
+  padding:2rem;
+  border-radius:var(--radius);
+  margin-bottom:2rem;
+  box-shadow:var(--shadow);
+}
+.advantages .card i{
+  font-size:2rem;
+  color:var(--primary);
+  margin-bottom:1rem;
+}
+.advantages .card h3{
+  font-size:1.5rem;
+  margin-bottom:0.5rem;
+}
+.advantages .card p{
+  color:var(--text-muted);
+}
+.services{
+  padding:3rem 1rem;
+}
+.services .grid{
+  display-grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.5rem;
+}
+.services .card{
+  background:var(--surface);
+  padding:2rem;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  text-align:center;
+}
+.services .card i{
+  font-size:2rem;
+  color:var(--primary);
+  margin-bottom:1rem;
+}
+.services .card h3{
+  font-size:1.25rem;
+  margin-bottom:0.5rem;
+}
+.process{
+  padding:3rem 1rem;
+  text-align:center;
+}
+.process .step{
+  position:relative;
+  margin-bottom:3rem;
+}
+.process .step::before{
+  content:"";
+  position:absolute;
+  left:-12%;
+  top:50%;
+  width:8px;
+  height:8px;
+  background:var(--border);
+  border-radius:50%;
+  transform:translate(-50%);
+}
+.process .step-number{
+  position:absolute;
+  left:-12%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  background:var(--primary);
+  color:#fff;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+  font-size:0.9rem;
+}
+.process .step-content{
+  margin-left:40px;
+}
+.process .step-title{
+  font-size:1.5rem;
+  color:var(--primary);
+  margin-bottom:0.5rem;
+}
+.process .step-desc{
+  color:var(--text-muted);
+}
+.stats{
+  padding:3rem 1rem;
+  background:var(--surface);
+  text-align:center;
+}
+.stats .stat{
+  flex:1;
+  min-width:200px;
+  margin:0 1rem;
+  padding:1.5rem;
+  background:var(--bg);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.stats .stat i{
+  font-size:2rem;
+  color:var(--primary);
+  margin-bottom:0.75rem;
+}
+.stats .stat h2{
+  font-size:2rem;
+  margin-bottom:0.5rem;
+}
+.stats .stat p{
+  color:var(--text-muted);
+}
+.cta{
+  padding:4rem 1rem;
+  text-align:center;
+  background:var(--primary-600);
+  color:#fff;
+}
+.cta h2{
+  color:#fff;
+  margin-bottom:1rem;
+}
+.cta .primary{
+  background:#fff;
+  color:var(--primary);
+  padding:0.75rem 1.5rem;
+  border-radius:var(--radius);
+  font-weight:600;
+  transition:var(--transition);
+}
+.cta .primary:hover{
+  background:var(--primary-600);
+  color:#fff;
+}
+footer{
+  background:var(--primary);
+  color:#fff;
+  padding:2rem 1rem;
+  text-align:center;
+}
+footer .links a{
+  margin:0 0.5rem;
+  color:#fff;
+  opacity:0.8;
+}
+footer .links a:hover{
+  opacity:1;
+}
+@media(max-width:768px){
+  .hero .buttons{
+    flex-direction:column;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var forms = document.querySelectorAll('form');
+  forms.forEach(function(form) {
+    if (form.querySelector('input[type="email"]') && form.querySelector('textarea')) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var fd = new FormData(form);
+        var data = {
+          name: fd.get('name') || fd.get('Name') || '',
+          email: fd.get('email') || fd.get('Email') || '',
+          phone: fd.get('phone') || fd.get('telefon') || '',
+          message: fd.get('message') || fd.get('nachricht') || '',
+          firma: 'Klöpper Fotodesign',
+          demo_url: window.location.href
+        };
+        var btn = form.querySelector('button[type="submit"], input[type="submit"]');
+        if (btn) btn.disabled = true;
+        fetch('https://6aa2-31-17-18-172.ngrok-free.app/webhook/kontakt-formular', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(data)
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(res) {
+          alert(res.success ? 'Danke! Wir melden uns.' : 'Fehler: ' + res.message);
+          if (res.success) form.reset();
+        })
+        .catch(function() { alert('Fehler. Bitte kontakt@agentflowm.de kontaktieren.'); })
+        .finally(function() { if (btn) btn.disabled = false; });
+      });
+    }
+  });
+});
+</script>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="logo">Klöpper Fotodesign</div>
+  <nav>
+    <ul>
+      <li><a href="#">Start</a></li>
+      <li><a href="#">Portfolio</a></li>
+      <li><a href="#">Über uns</a></li>
+      <li><a href="#">Kontakt</a></li>
+    </ul>
+  </nav>
+  <button class="cta-btn">Jetzt Termin buchen</button>
+</header>
+
+<section class="hero">
+  <div class="text">
+    <h1>Professionelle Businessfotografie für Ihr Unternehmen</h1>
+    <p>Hochwertige Bilder, die Ihre Marke stark und authentisch präsentieren – speziell zugeschnitten auf Hannover und die Region.</p>
+    <div class="buttons">
+      <button class="primary">Jetzt Termin vereinbaren</button>
+      <button class="secondary">Mehr über Leistungen</button>
+    </div>
+  </div>
+  <div class="image">
+    <img src="https://picsum.photos/800/500?random=1" alt="Businessfotografie Beispiel">
+  </div>
+</section>
+
+<section class="trust">
+  <div class="badge">Fotostudio, Businessfotografie, Unternehmensfotografie in Hannover</div>
+</section>
+
+<section class="advantages">
+  <div class="card">
+    <i class="fa-solid fa-camera"></i>
+    <h3>Hochwertige Bildsprache</h3>
+    <p>Präzise Komposition und Lichtsetzung für professionelle Ergebnisse.</p>
+  </div>
+  <div class="card">
+    <i class="fa-solid fa-shield-halved"></i>
+    <h3>Schnelle Lieferung</h3>
+    <p>Termingerechte Bereitstellung Ihrer Bilder ohne Kompromisse.</p>
+  </div>
+  <div class="card">
+    <i class="fa-solid fa-smace-h"></i>
+    <h3>Individuelle Beratung</h3>
+    <p>Persönliche Konzepte, die genau zu Ihrer Marke passen.</p>
+  </div>
+</section>
+
+<section class="services">
+  <div class="grid">
+    <div class="card">
+      <i class="fa-solid fa-image"></i>
+      <h3>Corporate Portraits</h3>
+      <p>Starkes Profilbild für LinkedIn, Website und Print.</p>
+    </div>
+    <div class="card">
+      <i class="fa-solid fa-photo-film"></i>
+      <h3>Produktfotografie</h3>
+      <p>Präsentieren Sie Ihre Produkte von ihrer besten Seite.</p>
+    </div>
+    <div class="card">
+      <i class="fa-solid fa-building"></i>
+      <h3>Architektur & Interior</h3>
+      <p>Raum und Umgebung authentisch und einladend darstellen.</p>
+    </div>
+    <div class="card">
+      <i class="fa-solid fa-handshake"></i>
+      <h3>Team & Event</h3>
+      <p>Einblicke in Ihr Unternehmen und Veranstaltungen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="step">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <div class="step-title">Kurzberatung</div>
+      <div class="step-desc">Wir analysieren Ihre Ziele und entwickeln ein individuelles Fotokonzept.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <div class="step-title">Fotoshooting</div>
+      <div class="step-desc">Professionelles Shooting in unserem Studio oder vor Ort in Hannover.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <div class="step-title">Finalisierung</div>
+      <div class="step-desc">Sorgfältige Bildbearbeitung und termingerechte Lieferung Ihrer Bilder.</div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <i class="fa-solid fa-check"></i>
+    <h2>98%</h2>
+    <p>Kundenzufriedenheit</p>
+  </div>
+  <div class="stat">
+    <i class="fa-solid fa-percentage"></i>
+    <h2>30%</h2>
+    <p>Steigerung der Markenwahrnehmung</p>
+  </div>
+  <div class="stat">
+    <i class="fa-solid fa-clock"></i>
+    <h2>48h</h2>
+    <p>Schnelle Bildbereitstellung</p>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Jetzt unverbindlich beraten lassen</h2>
+  <button class="primary">Termin buchen</button>
+</section>
+
+<footer>
+  <div class="links">
+    <a href="#">Impressum</a>
+    <a href="#">Datenschutz</a>
+  </div>
+</footer>
+</div>
+
+<div id="wz-banner" style="position:fixed;bottom:0;left:0;right:0;background:linear-gradient(135deg,#1a365d,#2563eb);color:#fff;padding:20px;text-align:center;z-index:99999;box-shadow:0 -4px 20px rgba(0,0,0,.3);font-family:sans-serif">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px">
+    <div style="flex:1;min-width:280px">
+      <p style="margin:0;font-size:18px;font-weight:600">Gefällt Ihnen diese Demo?</p>
+      <p style="margin:5px 0 0;font-size:14px;opacity:.9">Erstellt von <strong>AgentFlow</strong></p>
+    </div>
+    <div style="display:flex;gap:12px">
+      <a href="mailto:kontakt@agentflowm.de?subject=Interesse%20Webseite%20Kl%C3%B6pper%20Fotodesign" style="padding:12px 28px;background:#fff;color:#1a365d;text-decoration:none;border-radius:8px;font-weight:600">Kontakt</a>
+      <a href="https://agentflowm.de" target="_blank" style="padding:12px 28px;background:transparent;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;border:2px solid #fff">Mehr</a>
+    </div>
+  </div>
+  <p style="margin:15px 0 0;font-size:12px;opacity:.7">Demo bis 20.2.2026 | kontakt@agentflowm.de</p>
+</div>
+<div style="height:140px"></div>
+</body>
+</html>
